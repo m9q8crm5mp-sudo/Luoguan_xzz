@@ -1,0 +1,114 @@
+<!-- pages/ai/ai.wxml · LUOGUAN -->
+<view class="ai-page {{pageIn ? 'page-enter' : ''}}">
+
+  <view class="head">
+    <view class="head-left">
+      <text class="head-title">AI 解读</text>
+      <text class="head-sub">基于你的检测报告</text>
+    </view>
+    <button wx:if="{{messages.length > 0}}" class="head-btn" hover-class="btn-press" bindtap="onClearChat">清空</button>
+  </view>
+
+  <view class="report-bar">
+    <view class="report-dot"></view>
+    <view class="report-info">
+      <text wx:if="{{selectedReport}}" class="report-date">{{selectedReport.createTimeStr}}</text>
+      <text wx:else class="report-date">尚未选择报告</text>
+      <text class="report-sub">{{selectedReport ? '编号 #' + selectedReport.reportId : '选择一份报告，我可以逐项解读'}}</text>
+    </view>
+    <view class="report-pick" hover-class="btn-press" bindtap="onSelectReport">{{selectedReport ? '更换' : '选择'}}</view>
+  </view>
+
+  <view wx:if="{{showPicker}}" class="picker-mask" bindtap="closePicker">
+    <view class="picker-panel" catchtap="noop">
+      <view class="picker-header">
+        <text class="picker-title">选择体检报告</text>
+        <text class="picker-close" bindtap="closePicker">✕</text>
+      </view>
+      <view wx:if="{{reportList.length === 0}}" class="picker-empty">
+        <text>暂无历史报告，请先完成一次检测</text>
+      </view>
+      <scroll-view wx:else class="picker-list" scroll-y>
+        <view
+          wx:for="{{reportList}}"
+          wx:key="reportId"
+          class="picker-item {{selectedReport && selectedReport.reportId === item.reportId ? 'selected' : ''}}"
+          hover-class="row-pressed"
+          bindtap="onPickReport"
+          data-index="{{index}}"
+        >
+          <view class="picker-item-left">
+            <text class="picker-item-date">{{item.createTimeStr}}</text>
+            <text class="picker-item-id">编号：{{item.reportId}}</text>
+          </view>
+          <text wx:if="{{selectedReport && selectedReport.reportId === item.reportId}}" class="picker-check">✓</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <scroll-view class="chat-area" scroll-y scroll-into-view="{{scrollTo}}" scroll-with-animation>
+    <view wx:if="{{messages.length === 0}}" class="welcome">
+      <view class="welcome-mark">
+        <view class="mark-ring"></view>
+        <view class="mark-ring mark-ring--2"></view>
+        <image class="mark-logo" src="/images/brand/logo.png" mode="heightFix" />
+      </view>
+      <text class="welcome-title">你好，我是络观 AI</text>
+      <text class="welcome-desc">选好报告后，我可以为您解读指标、解释体质倾向，或给出日常调理建议。</text>
+
+      <view class="quick">
+        <view
+          wx:for="{{quickQuestions}}"
+          wx:key="*this"
+          class="quick-chip"
+          hover-class="btn-press"
+          data-q="{{item}}"
+          bindtap="onQuickAsk"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <view wx:for="{{messages}}" wx:key="id" class="msg-row {{item.role === 'user' ? 'user' : 'ai'}}">
+      <view wx:if="{{item.role === 'ai'}}" class="msg-avatar ai-avatar">
+        <view class="ai-avatar-ring"></view>
+      </view>
+      <view class="bubble {{item.role}}">
+        <view wx:if="{{item.typing}}" class="typing-dots">
+          <view class="typing-dot"></view>
+          <view class="typing-dot"></view>
+          <view class="typing-dot"></view>
+        </view>
+        <text wx:else class="bubble-text" selectable="{{true}}">{{item.content}}</text>
+      </view>
+      <view wx:if="{{item.role === 'user'}}" class="msg-avatar user-avatar">
+        <image wx:if="{{avatarUrl}}" class="msg-avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+        <text wx:else>{{nameInitial}}</text>
+      </view>
+    </view>
+    <view id="chat-bottom"></view>
+  </scroll-view>
+
+  <view class="input-bar" style="bottom: {{keyboardHeight > 0 ? keyboardHeight + 'px' : 'calc(112rpx + env(safe-area-inset-bottom))'}};">
+    <view class="input-wrap">
+      <textarea
+        class="chat-input"
+        placeholder="问问报告里的指标…"
+        placeholder-class="chat-ph"
+        value="{{inputText}}"
+        bindinput="onInputChange"
+        bindfocus="onKeyboardShow"
+        bindblur="onKeyboardHide"
+        maxlength="500"
+        auto-height
+        show-confirm-bar="{{false}}"
+        adjust-position="{{false}}"
+      />
+    </view>
+    <button class="btn-send {{!canSend ? 'disabled' : ''}}" hover-class="btn-press" bindtap="onSend" disabled="{{!canSend}}">
+      <text wx:if="{{!aiTyping}}">发送</text>
+      <view wx:else class="send-spinner"></view>
+    </button>
+  </view>
+
+</view>

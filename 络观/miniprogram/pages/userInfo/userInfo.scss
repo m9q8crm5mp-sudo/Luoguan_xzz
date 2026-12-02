@@ -1,0 +1,164 @@
+/* pages/userInfo/userInfo.scss · LUOGUAN */
+page { background-color: var(--surface); }
+
+.page { height: 100vh; }
+.inner {
+  padding: 0 36rpx;
+  /* 关键：为自绘 tabBar（112rpx）+ 安全区留足空间 */
+  padding-bottom: calc(200rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+.tail { height: 40rpx; }
+
+/* 个人信息 */
+.profile {
+  position: relative;
+  overflow: hidden;
+  background: var(--brand-grad);
+  border-radius: 32rpx;
+  padding: 36rpx 32rpx 32rpx;
+  margin: 32rpx 0 20rpx;
+  box-shadow: 0 16rpx 36rpx rgba(84, 99, 218, 0.26);
+}
+.profile-row { display: flex; align-items: center; position: relative; z-index: 1; }
+.profile-row + .profile-row { margin-top: 20rpx; }
+.profile-arc {
+  position: absolute; right: -70rpx; top: -80rpx;
+  width: 260rpx; height: 260rpx; border-radius: 50%;
+  border: 2rpx solid rgba(255, 255, 255, 0.35);
+  border-bottom-color: transparent;
+}
+.profile-arc--2 {
+  right: 40rpx; top: 120rpx;
+  width: 180rpx; height: 180rpx;
+  border-color: rgba(255, 255, 255, 0.18);
+  border-left-color: transparent;
+}
+.avatar-btn {
+  width: 112rpx; height: 112rpx;
+  flex: 0 0 112rpx;
+  padding: 0; margin: 0;
+  background: transparent;
+  line-height: 1;
+  position: relative;
+  overflow: visible;
+}
+.avatar-btn::after { border: none; }
+.avatar {
+  width: 112rpx; height: 112rpx; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 3rpx solid rgba(255, 255, 255, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.avatar-img { width: 100%; height: 100%; border-radius: 50%; }
+.avatar-char { font-size: 40rpx; font-weight: 600; color: var(--primary); }
+.avatar-badge {
+  position: absolute; right: -2rpx; bottom: -2rpx;
+  width: 36rpx; height: 36rpx; border-radius: 50%;
+  background: #fff; color: var(--primary);
+  font-size: 18rpx; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  border: 2rpx solid rgba(255, 255, 255, 0.9);
+}
+
+.profile-meta { flex: 1; min-width: 0; margin-left: 24rpx; position: relative; z-index: 1; }
+.profile-name { display: block; font-size: 36rpx; font-weight: 600; color: #fff; }
+.profile-phone { display: block; margin-top: 8rpx; font-size: 22rpx; color: rgba(255, 255, 255, 0.82); letter-spacing: 1rpx; }
+.edit-chip {
+  position: absolute;
+  right: 28rpx; top: 28rpx;
+  z-index: 2;
+  font-size: 21rpx; color: #fff;
+  border: 1rpx solid rgba(255, 255, 255, 0.55);
+  border-radius: 999rpx;
+  padding: 8rpx 20rpx;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* 面板 */
+.panel {
+  background: var(--surface-container-lowest);
+  border: 1rpx solid var(--hairline);
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--elev-1);
+}
+.panel-title {
+  display: block;
+  font-size: 24rpx; color: var(--ink-3); letter-spacing: 2rpx;
+  margin-bottom: 8rpx;
+}
+.row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--hairline);
+}
+.row--last { border-bottom: none; }
+.row-k { font-size: 26rpx; color: var(--ink-2); }
+.row-v { font-size: 26rpx; color: var(--ink); font-weight: 500; }
+
+.field {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18rpx 0;
+}
+.field-input {
+  display: flex; align-items: center; gap: 10rpx;
+  min-width: 240rpx;
+  background: var(--surface-container);
+  border: 2rpx solid transparent;
+  border-radius: 18rpx;
+  padding: 0 20rpx;
+  height: 76rpx;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+.field-input.is-focus { background: #fff; border-color: var(--primary); }
+.input { flex: 1; font-size: 28rpx; color: var(--ink); text-align: right; }
+.ph { color: var(--ink-faint); font-size: 24rpx; }
+.unit { font-size: 22rpx; color: var(--ink-3); }
+
+.btn-save {
+  margin-top: 24rpx;
+  height: 88rpx; width: 100%;
+  background: var(--brand-grad); color: #fff;
+  border-radius: 999rpx; border: none;
+  font-size: 28rpx; font-weight: 600;
+  box-shadow: 0 10rpx 24rpx rgba(84, 99, 218, 0.24);
+}
+.btn-save::after { border: none; }
+
+/* BMI */
+.bmi {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface-container-lowest);
+  border: 1rpx solid var(--hairline);
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+.bmi-label { display: block; font-size: 22rpx; color: var(--ink-3); }
+.bmi-value {
+  display: block; font-size: 52rpx; font-weight: 600; color: var(--ink); line-height: 1.2;
+  background: var(--brand-grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.bmi-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10rpx; }
+.bmi-badge {
+  font-size: 22rpx; padding: 6rpx 18rpx; border-radius: 999rpx;
+}
+.bmi-badge.good { background: var(--primary-container); color: var(--on-primary-container); }
+.bmi-badge.warn { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.bmi-hint { font-size: 20rpx; color: var(--ink-3); }
+
+/* 退出 */
+.btn-logout {
+  margin-top: 12rpx;
+  height: 88rpx; width: 100%;
+  background: transparent;
+  color: var(--ink-2);
+  border: 1rpx solid var(--outline-variant);
+  border-radius: 999rpx;
+  font-size: 26rpx;
+}
+.btn-logout::after { border: none; }

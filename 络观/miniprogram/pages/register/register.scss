@@ -1,0 +1,126 @@
+/* pages/register/register.scss · 清爽版 */
+page { background: var(--surface); }
+
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+
+.hero {
+  position: relative;
+  padding: 40rpx 40rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--surface-container-lowest);
+}
+.hero-deco1, .hero-deco2 { display: none; }
+
+.back-btn {
+  width: 64rpx; height: 64rpx;
+  border-radius: 50%;
+  background: var(--surface-container);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24rpx;
+}
+.back-icon { font-size: 40rpx; color: var(--ink); font-weight: 300; line-height: 1; margin-top: -4rpx; }
+.hero-title { font-size: 40rpx; font-weight: 600; color: var(--ink); margin-bottom: 8rpx; letter-spacing: 0; }
+.hero-sub { font-size: 26rpx; color: var(--ink-3); }
+
+.form-card {
+  background: var(--surface-container-lowest);
+  border-top: 1rpx solid var(--hairline);
+  padding: 40rpx;
+  flex: 1;
+}
+
+.error-bar {
+  background: var(--error-container);
+  border-radius: 16rpx;
+  padding: 18rpx 22rpx;
+  margin-bottom: 24rpx;
+}
+.error-bar text { font-size: 26rpx; color: var(--error); }
+
+.field-group { margin-bottom: 28rpx; }
+.field-label {
+  display: block;
+  font-size: 24rpx; font-weight: 500; color: var(--ink-2);
+  margin-bottom: 10rpx;
+}
+
+.input-wrap {
+  display: flex; align-items: center;
+  background: var(--surface-container);
+  border: 2rpx solid transparent;
+  border-radius: 20rpx;
+  padding: 0 24rpx;
+  height: 96rpx;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.input-wrap.focus {
+  background: var(--surface-container-lowest);
+  border-color: var(--primary);
+}
+.input-icon { display: none; }
+.input-field { flex: 1; font-size: 30rpx; color: var(--ink); height: 100%; }
+.input-unit { font-size: 24rpx; color: var(--ink-3); margin-left: 12rpx; flex-shrink: 0; }
+.ph { color: var(--ink-faint); font-size: 28rpx; }
+
+.gender-box { display: flex; gap: 16rpx; }
+.gender-item {
+  flex: 1; height: 88rpx;
+  border: 2rpx solid var(--outline-variant);
+  border-radius: 20rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30rpx; font-weight: 500; color: var(--ink-2);
+  background: transparent;
+  transition: all 0.2s ease;
+}
+.gender-item.active {
+  background: var(--primary-container);
+  border-color: transparent;
+  color: var(--on-primary-container);
+}
+
+.picker-view {
+  display: flex; align-items: center;
+  background: var(--surface-container);
+  border: 2rpx solid transparent;
+  border-radius: 20rpx;
+  padding: 0 24rpx;
+  height: 96rpx;
+}
+.picker-val { flex: 1; font-size: 30rpx; color: var(--ink); }
+.picker-arrow { font-size: 32rpx; color: var(--ink-faint); }
+
+.btn-submit {
+  width: 100%; height: 96rpx;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 999rpx;
+  font-size: 32rpx; font-weight: 600; letter-spacing: 0;
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 16rpx;
+}
+.btn-submit::after { border: none; }
+.btn-submit.btn-loading-state { opacity: 0.5; }
+
+.loading-dots { display: flex; align-items: center; gap: 14rpx; }
+.dot {
+  width: 14rpx; height: 14rpx;
+  background: #fff; border-radius: 50%;
+  animation: dot-bounce 1.2s infinite ease-in-out;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+.already-tip {
+  display: block;
+  text-align: center;
+  font-size: 26rpx; color: var(--primary);
+  margin-top: 28rpx;
+}

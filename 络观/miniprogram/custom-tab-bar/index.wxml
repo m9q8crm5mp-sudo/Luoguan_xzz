@@ -1,0 +1,21 @@
+<view class="tabbar">
+  <view class="tabbar-inner">
+    <view
+      wx:for="{{list}}"
+      wx:key="key"
+      class="tab tab--{{item.key}} {{selected === index ? 'on' : ''}}"
+      data-index="{{index}}"
+      bindtap="onTap"
+      hover-class="tab-pressed"
+      hover-stay-time="90"
+    >
+      <view class="tab-halo"></view>
+      <view class="tab-ripple"></view>
+      <view class="tab-icon-wrap">
+        <image class="tab-icon tab-icon--off" src="{{item.iconOff}}" mode="aspectFit" />
+        <image class="tab-icon tab-icon--on" src="{{item.iconOn}}" mode="aspectFit" />
+      </view>
+      <text class="tab-label">{{item.text}}</text>
+    </view>
+  </view>
+</view>

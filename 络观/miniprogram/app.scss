@@ -1,0 +1,437 @@
+/* app.scss - 全局样式 · 会呼吸的东方 AI 生命监测空间 */
+
+/* ============================================================
+   设计令牌（Design Tokens）
+   东方留白 · 薄荷青绿 · 宣纸米白 · 朱砂琥珀
+   ============================================================ */
+   page {
+    /* —— 主色：薄荷青 / 艾草绿 —— */
+    --jade-50:  #F2FAF7;
+    --jade-100: #E4F4EE;
+    --jade-200: #C9E9DE;
+    --jade-300: #A6D8C7;
+    --jade-400: #6FBFA6;
+    --jade-500: #3FA98A;   /* 薄荷青主色 */
+    --jade-600: #2E8E73;   /* 艾草绿深 */
+    --jade-700: #1F6E58;
+  
+    /* —— 背景：宣纸白 / 米白 / 淡奶油 —— */
+    --paper:    #F6F4ED;   /* 宣纸米白 */
+    --paper-2:  #FBFAF4;   /* 淡奶油 */
+    --rice:     #FDFCF7;   /* 宣纸白 */
+  
+    /* —— 强调：朱砂 / 琥珀暖橙 —— */
+    --cinnabar: #D9694B;   /* 朱砂红 */
+    --cinnabar-soft: #E89B83;
+    --amber:    #E0A45C;   /* 琥珀暖橙 */
+    --amber-soft: #F0C896;
+  
+    /* —— 文字 —— */
+    --ink:      #2F3A36;   /* 墨色主文字 */
+    --ink-2:    #5C6B64;   /* 次级文字 */
+    --ink-3:    #93A099;   /* 辅助/占位 */
+    --ink-faint:#BFC9C3;
+  
+    /* —— 玻璃 / 柔光 —— */
+    --glass:    rgba(255, 255, 255, 0.62);
+    --glass-strong: rgba(255, 255, 255, 0.78);
+    --hairline: rgba(47, 58, 54, 0.06);
+  
+    /* —— 柔光阴影 —— */
+    --shadow-soft: 0 12rpx 40rpx rgba(63, 124, 104, 0.10);
+    --shadow-card: 0 18rpx 56rpx rgba(63, 124, 104, 0.10);
+    --shadow-float:0 24rpx 64rpx rgba(63, 124, 104, 0.16);
+  
+    /* 背景：宣纸 + 极淡薄荷柔光渐变 */
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(120% 80% at 8% 0%, rgba(166, 216, 199, 0.28) 0%, rgba(166, 216, 199, 0) 46%),
+      radial-gradient(100% 70% at 100% 12%, rgba(240, 200, 150, 0.16) 0%, rgba(240, 200, 150, 0) 42%),
+      linear-gradient(180deg, #FBFAF4 0%, #F6F4ED 100%);
+    background-attachment: fixed;
+  
+    font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--ink);
+    letter-spacing: 0.5rpx;
+  }
+  
+  view, text, button, input, textarea, image,
+  scroll-view, swiper, swiper-item, navigator,
+  form, label, picker, picker-view, picker-view-column {
+    box-sizing: border-box;
+  }
+  
+  /* ============================================================
+     通用按钮
+     ============================================================ */
+  .btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-radius: 999rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+    letter-spacing: 4rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center;
+    border: none;
+    box-shadow: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-primary::after { border: none; }
+  
+  .btn-outline {
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--jade-600);
+    border: 2rpx solid var(--jade-300);
+    border-radius: 999rpx;
+    font-size: 28rpx;
+    letter-spacing: 2rpx;
+    height: 72rpx;
+    line-height: 72rpx;
+    text-align: center;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-outline::after { border: none; }
+  
+  .btn-accent {
+    background: var(--cinnabar);
+    color: #FFFFFF;
+    border-radius: 999rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+    letter-spacing: 4rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center;
+    border: none;
+    box-shadow: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-accent::after { border: none; }
+  
+  /* ============================================================
+     通用卡片 · 半透明磨砂宣纸
+     ============================================================ */
+  .card {
+    background: var(--glass);
+    border: 1rpx solid rgba(255, 255, 255, 0.6);
+    border-radius: 32rpx;
+    padding: 36rpx;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 28rpx;
+  }
+  
+  /* 空状态 */
+  .empty-state {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 120rpx 60rpx;
+    color: var(--ink-3);
+  }
+  .empty-state text {
+    font-size: 28rpx;
+    margin-top: 16rpx;
+    letter-spacing: 2rpx;
+  }
+  
+  /* ============================================================
+     全局动效 · 呼吸感 / 流光 / 三点
+     ============================================================ */
+  
+  /* 三点跳动 */
+  @keyframes dot-bounce {
+    0%, 80%, 100% { transform: scale(0.7); opacity: 0.45; }
+    40% { transform: scale(1.15); opacity: 1; }
+  }
+  
+  /* 脉冲圈 */
+  @keyframes pulse-ring {
+    0%   { transform: scale(0.85); opacity: 0.85; }
+    100% { transform: scale(1.7);  opacity: 0; }
+  }
+  
+  /* 旋转 */
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  /* 呼吸 —— 缓慢明暗与缩放 */
+  @keyframes breathe {
+    0%, 100% { transform: scale(1);    opacity: 0.9; }
+    50%      { transform: scale(1.06); opacity: 1; }
+  }
+  
+  /* 柔光流动 —— 经络流光 */
+  @keyframes flow-light {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  
+  /* 浮起 —— 卡片入场 */
+  @keyframes rise-in {
+    0%   { opacity: 0; transform: translateY(28rpx); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* 柔和淡入 */
+  @keyframes soft-in {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  
+  /* 底部安全区 */
+  .safe-bottom {
+    height: env(safe-area-inset-bottom);
+    height: constant(safe-area-inset-bottom);
+  }
+
+/* ============================================================
+   v9 · 青瓷晨雾 —— 低饱和青瓷绿 + 宣纸白，细线分隔
+   ============================================================ */
+page {
+  --primary:            #2F6F63;
+  --on-primary:         #FFFFFF;
+  --primary-container:  #E6F0EC;
+  --on-primary-container:#17352F;
+  --primary-soft:       #4C8B7E;
+  --primary-dim:        #2F6F63;
+  --primary-deep:       #1E4C43;
+
+  --secondary:          #5A6B64;
+  --secondary-container:#EDF1EF;
+  --on-secondary-container:#1D2421;
+
+  --tertiary:           #B4633C;
+  --tertiary-container: #F7E8DF;
+  --on-tertiary-container:#3A1A0C;
+
+  --surface:                  #F6F5F1;
+  --surface-container-lowest: #FFFFFF;
+  --surface-container-low:    #FBFAF7;
+  --surface-container:        #F1F0EB;
+  --surface-container-high:   #EAE9E3;
+  --surface-container-highest:#E3E2DB;
+
+  --outline:        #7B857F;
+  --outline-variant:#E5E6DF;
+  --error:          #A93B2E;
+  --error-container:#F8E7E4;
+
+  --ink:      #1D2421;
+  --ink-2:    #5C6B64;
+  --ink-3:    #96A39C;
+  --ink-faint:#C6CEC9;
+
+  --paper:   #F6F5F1;
+  --paper-2: #FBFAF7;
+  --rice:    #FFFFFF;
+
+  --jade-50:  #F2F6F4;
+  --jade-100: #E6F0EC;
+  --jade-200: #D3E5DF;
+  --jade-300: #B2D2CA;
+  --jade-400: #7BA99D;
+  --jade-500: #4C8B7E;
+  --jade-600: #2F6F63;
+  --jade-700: #1E4C43;
+
+  --hairline: #ECEDE7;
+
+  --elev-1: none;
+  --elev-2: none;
+  --elev-3: 0 10rpx 30rpx rgba(29, 36, 33, 0.07);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-1: 180ms;
+  --dur-2: 240ms;
+  --dur-3: 320ms;
+
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* 有自绘 tabBar 的页面，底部留出位置 */
+.has-tabbar { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
+
+/* 入场：错峰浮现 */
+@keyframes enter-up {
+  from { opacity: 0; transform: translateY(18rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.enter { animation: enter-up 420ms var(--ease-out) both; }
+.enter-1 { animation-delay: 40ms; }
+.enter-2 { animation-delay: 100ms; }
+.enter-3 { animation-delay: 160ms; }
+
+/* 按压反馈 */
+.pressable { transition: transform 120ms var(--ease-spring), opacity 120ms var(--ease-out); }
+.pressed { transform: scale(0.97); opacity: 0.9; }
+
+/* 尺度 / 字体 / 动效令牌 */
+page {
+  --r-xs: 10rpx; --r-sm: 16rpx; --r-md: 24rpx;
+  --r-lg: 34rpx; --r-xl: 46rpx; --r-full: 999rpx;
+
+  --fs-display: 64rpx;
+  --fs-headline: 48rpx;
+  --fs-title: 38rpx;
+  --fs-subtitle: 32rpx;
+  --fs-body: 29rpx;
+  --fs-body-sm: 26rpx;
+  --fs-label: 24rpx;
+  --fs-caption: 22rpx;
+
+  --dur-short: 160ms;
+  --dur-med: 240ms;
+  --dur-long: 380ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-expressive: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* 页面过渡（只用 opacity / 小幅位移，避免 fixed 子元素失效） */
+@keyframes page-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes page-rise {
+  from { opacity: 0; transform: translateY(14rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: page-fade 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.page-enter-rise { animation: page-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* 统一的按压反馈 */
+.btn-press {
+  transform: scale(0.97);
+  opacity: 0.92;
+}
+
+/* 列表行按压 */
+.row-pressed { background: #F1F0EB; }
+
+/* ============================================================
+   v10 · LUOGUAN 品牌系统（取自 Logo：蓝 → 蓝紫 → 淡紫）
+   ============================================================ */
+page {
+  --brand-1: #6ACBF2;          /* Logo 浅蓝 */
+  --brand-2: #5463DA;          /* Logo 主蓝紫 */
+  --brand-3: #7A5EE8;          /* Logo 深紫 */
+  --brand-grad: linear-gradient(135deg, #6ACBF2 0%, #5463DA 58%, #7A5EE8 100%);
+  --brand-grad-soft: linear-gradient(135deg, #EAF2FE 0%, #EDE9FF 100%);
+
+  --primary:            #4F5FDC;
+  --on-primary:         #FFFFFF;
+  --primary-container:  #E9ECFF;
+  --on-primary-container:#1B2080;
+  --primary-soft:       #7C8BEE;
+  --primary-dim:        #4F5FDC;
+  --primary-deep:       #33399F;
+
+  --secondary:          #5A6580;
+  --secondary-container:#EEF1F9;
+  --on-secondary-container:#1E2740;
+
+  --tertiary:           #7A5EE8;
+  --tertiary-container: #EFEAFF;
+  --on-tertiary-container:#2A1670;
+
+  --surface:                  #F6F7FC;
+  --surface-container-lowest: #FFFFFF;
+  --surface-container-low:    #FBFCFE;
+  --surface-container:        #F1F3FA;
+  --surface-container-high:   #E9ECF6;
+  --surface-container-highest:#E1E5F0;
+
+  --outline:        #8C96B0;
+  --outline-variant:#E6E9F3;
+  --error:          #C0392B;
+  --error-container:#FBEAE8;
+
+  --ink:      #1E2740;
+  --ink-2:    #5A6580;
+  --ink-3:    #98A2BD;
+  --ink-faint:#C4CBDB;
+
+  --paper:   #F6F7FC;
+  --paper-2: #FBFCFE;
+  --rice:    #FFFFFF;
+
+  --jade-50:  #F2F5FE;
+  --jade-100: #E9ECFF;
+  --jade-200: #D8DEFF;
+  --jade-300: #B9C3F7;
+  --jade-400: #8A98EC;
+  --jade-500: #6C7BE2;
+  --jade-600: #4F5FDC;
+  --jade-700: #33399F;
+
+  --hairline: #ECEEF6;
+
+  --elev-1: 0 2rpx 8rpx rgba(47, 64, 160, 0.04);
+  --elev-2: 0 8rpx 24rpx rgba(47, 64, 160, 0.07);
+  --elev-3: 0 16rpx 40rpx rgba(47, 64, 160, 0.10);
+
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(120% 50% at 12% -10%, rgba(106, 203, 242, 0.16) 0%, rgba(106, 203, 242, 0) 60%),
+    radial-gradient(100% 45% at 100% -6%, rgba(122, 94, 232, 0.14) 0%, rgba(122, 94, 232, 0) 55%);
+  background-attachment: fixed;
+  color: var(--ink);
+}
+
+/* 品牌通用：渐变文字 / 渐变按钮 / 品牌环 */
+.brand-grad-text {
+  background: var(--brand-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.btn-brand {
+  background: var(--brand-grad);
+  color: #fff;
+  border: none;
+  border-radius: 999rpx;
+  box-shadow: 0 12rpx 28rpx rgba(84, 99, 218, 0.28);
+}
+.btn-brand::after { border: none; }
+
+/* 品牌环：Logo 的圆弧语言 */
+.brand-ring {
+  position: relative;
+  border-radius: 50%;
+  border: 6rpx solid transparent;
+  background:
+    linear-gradient(var(--surface-container-lowest), var(--surface-container-lowest)) padding-box,
+    var(--brand-grad) border-box;
+}
+
+/* 通用卡片 */
+.panel {
+  background: var(--surface-container-lowest);
+  border-radius: 28rpx;
+  border: 1rpx solid var(--hairline);
+}
+
+/* 底部安全区（自绘 tabBar 高度） */
+.has-tabbar { padding-bottom: calc(150rpx + env(safe-area-inset-bottom)); }
+
+/* 按钮基线重置：去掉微信 button 默认 padding / line-height 造成的文字偏移 */
+button {
+  padding: 0;
+  margin: 0;
+  line-height: 1.2;
+  box-sizing: border-box;
+}
+button::after { border: none; }
+
+/* 所有自绘按钮统一：flex 居中 + 不参与文字基线偏移 */
+.cta, .empty-cta, .btn-ghost, .btn-solid, .btn-save, .btn-logout,
+.btn-send, .btn-submit, .btn-go-check, .btn-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}

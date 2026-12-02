@@ -1,0 +1,113 @@
+/* custom-tab-bar · 自绘底部导航（v3） */
+.tabbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1rpx solid #ECEEF6;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 100;
+}
+.tabbar-inner { display: flex; height: 112rpx; align-items: center; }
+
+.tab {
+  position: relative;
+  flex: 1; height: 112rpx;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 6rpx;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tab-pressed { transform: scale(0.94); }
+
+/* 选中柔光底 */
+.tab-halo {
+  position: absolute;
+  top: 8rpx;
+  width: 84rpx; height: 84rpx;
+  border-radius: 26rpx;
+  background: #E9ECFF;
+  opacity: 0;
+  transform: scale(0.62);
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 300ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.tab.on .tab-halo { opacity: 1; transform: scale(1); }
+
+/* 脉冲环（仅“检测”使用：呼应把脉） */
+.tab-ripple {
+  position: absolute;
+  top: 14rpx;
+  width: 72rpx; height: 72rpx;
+  border-radius: 50%;
+  border: 2rpx solid #4F5FDC;
+  opacity: 0;
+  transform: scale(0.9);
+}
+.tab.on.tab--detect .tab-ripple { animation: tb-ripple 2.6s cubic-bezier(0.2, 0, 0.4, 1) infinite; }
+@keyframes tb-ripple {
+  0%   { transform: scale(0.92); opacity: 0.30; }
+  70%  { transform: scale(1.55); opacity: 0; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+/* 图标：双图层交叉淡入，切换时不再“闪跳” */
+.tab-icon-wrap {
+  position: relative;
+  width: 46rpx; height: 46rpx;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tab-icon {
+  position: absolute; left: 0; top: 0;
+  width: 46rpx; height: 46rpx;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+.tab-icon--on { opacity: 0; }
+.tab.on .tab-icon--on { opacity: 1; }
+.tab.on .tab-icon--off { opacity: 0; }
+
+.tab-label {
+  position: relative;
+  font-size: 20rpx;
+  letter-spacing: 0.5rpx;
+  color: #98A2BD;
+  transition: color 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tab.on .tab-label { color: #4F5FDC; font-weight: 600; }
+
+/* ——— 每个图标一种驻留动效，只动 transform / opacity ——— */
+
+/* 检测：随呼吸轻轻放大（与脉冲环同频，相位一致） */
+.tab.on.tab--detect .tab-icon-wrap { animation: tb-breathe-soft 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+@keyframes tb-breathe-soft {
+  0%, 100% { transform: scale(1); }
+  45%      { transform: scale(1.07); }
+}
+
+/* 历史：像钟摆一样小幅摆动（3.6s，慢于呼吸，避免同频共振） */
+.tab.on.tab--history .tab-icon-wrap { animation: tb-swing 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: 50% 62%; }
+@keyframes tb-swing {
+  0%, 100% { transform: rotate(0deg); }
+  30%      { transform: rotate(-5deg); }
+  70%      { transform: rotate(5deg); }
+}
+
+/* AI：气泡上浮一下再落回，停顿占多数时间，显得克制 */
+.tab.on.tab--ai .tab-icon-wrap { animation: tb-float 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+@keyframes tb-float {
+  0%, 60%, 100% { transform: translateY(0); }
+  25%           { transform: translateY(-4rpx); }
+}
+
+/* 我的：极轻的明暗呼吸，不缩放（人像缩放会显得晕） */
+.tab.on.tab--mine .tab-icon-wrap { animation: tb-fade 3.4s ease-in-out infinite; }
+@keyframes tb-fade {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.78; }
+}
+
+/* 可访问性：系统关闭动效时全部静止 */
+@media (prefers-reduced-motion: reduce) {
+  .tab.on .tab-icon-wrap,
+  .tab.on.tab--detect .tab-ripple { animation: none; }
+}

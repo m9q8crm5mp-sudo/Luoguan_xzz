@@ -1,0 +1,68 @@
+<!-- pages/pdf_show/pdf_show.wxml -->
+<view class="container">
+
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="back-btn" bindtap="onGoBack">
+      <text class="back-icon">‹</text>
+    </view>
+    <text class="nav-title">诊断报告</text>
+    <view class="page-indicator">
+      <text wx:if="{{pages.length > 0}}">{{currentPage}} / {{pages.length}}</text>
+      <text wx:else></text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="center-wrap">
+    <view class="spinner"></view>
+    <text class="loading-text">正在准备您的报告…\n首次打开稍慢，请稍候</text>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:elif="{{errorMsg}}" class="center-wrap error-wrap">
+    <text class="error-icon">!</text>
+    <text class="error-text">{{errorMsg}}</text>
+    <button class="btn-back-outline" bindtap="onGoBack">返回</button>
+  </view>
+
+  <!-- ===== 主体：PDF 按页内嵌展示 ===== -->
+  <swiper
+    wx:else
+    class="pdf-swiper"
+    vertical="{{true}}"
+    indicator-dots="{{false}}"
+    autoplay="{{false}}"
+    current="{{swiperIndex}}"
+    bindchange="onSwiperChange"
+    duration="180"
+    easing-function="easeOut"
+  >
+    <swiper-item wx:for="{{pages}}" wx:key="*this" class="pdf-page">
+      <scroll-view scroll-y class="page-scroll" enhanced="{{true}}" show-scrollbar="{{false}}">
+        <image
+          class="page-image"
+          src="{{item}}"
+          mode="widthFix"
+          bindtap="onPreviewImage"
+          data-index="{{index}}"
+          lazy-load="{{true}}"
+          show-menu-by-longpress="{{true}}"
+        />
+      </scroll-view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 底部浮动操作栏 -->
+  <view wx:if="{{!loading && !errorMsg && pages.length > 0}}" class="bottom-bar">
+    <view class="bb-tip">双指放大请点击页面 · 上下滑动翻页</view>
+    <view class="bb-actions">
+      <button class="bb-btn primary" bindtap="onSavePDF" disabled="{{downloading}}">
+        <text wx:if="{{!downloading}}">保存到本地</text>
+        <text wx:else>下载中…</text>
+      </button>
+      <button class="bb-btn ghost" bindtap="onOpenInDocReader">📄  原始预览</button>
+    </view>
+  </view>
+
+</view>

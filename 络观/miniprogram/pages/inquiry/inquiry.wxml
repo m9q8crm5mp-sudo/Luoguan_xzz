@@ -1,0 +1,213 @@
+<!-- pages/inquiry/inquiry.wxml -->
+<view class="page-wrap">
+
+  <!-- ===== 聊天界面 ===== -->
+  <block wx:if="{{status === 'chatting'}}">
+
+    <!-- v4：右上角语音播报开关 -->
+    <view
+      class="voice-toggle {{voiceOn ? 'on' : 'off'}}"
+      bindtap="onToggleVoice"
+      hover-class="voice-toggle-hover"
+      hover-stay-time="60"
+      aria-label="切换语音播报">
+      <text class="voice-toggle-icon">{{voiceOn ? '🔊' : '🔇'}}</text>
+    </view>
+
+    <view class="step-bar">
+      <view class="step-dot done"></view>
+      <view class="step-line done"></view>
+      <view class="step-dot done"></view>
+      <view class="step-line done"></view>
+      <view class="step-dot active"></view>
+    </view>
+    <view class="step-labels">
+      <text class="step-label done">经脉 ✓</text>
+      <text class="step-label done">舌诊 ✓</text>
+      <text class="step-label active">问诊</text>
+    </view>
+
+    <scroll-view
+      class="chat-scroll"
+      scroll-y
+      scroll-into-view="{{scrollToId}}"
+      scroll-with-animation
+    >
+      <view class="chat-list">
+        <view
+          wx:for="{{messages}}"
+          wx:key="id"
+          id="msg-{{item.id}}"
+          class="msg-row {{item.role === 'user' ? 'row-user' : 'row-ai'}}"
+        >
+          <view wx:if="{{item.role === 'ai'}}" class="avatar ai-avatar">
+            <text class="avatar-text">医</text>
+          </view>
+
+          <view class="bubble {{item.role === 'user' ? 'bubble-user' : 'bubble-ai'}}">
+            <text class="bubble-text">{{item.content}}</text>
+          </view>
+
+          <view wx:if="{{item.role === 'user'}}" class="avatar user-avatar">
+            <text class="avatar-text">我</text>
+          </view>
+        </view>
+
+        <!-- AI 正在思考下一题 -->
+        <view wx:if="{{aiThinking}}" id="option-card" class="thinking-card">
+          <view class="thinking-dot"></view>
+          <view class="thinking-dot"></view>
+          <view class="thinking-dot"></view>
+          <text class="thinking-text">医生助手正在思考下一题…</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- v6：三档选项作答（没有或很少 / 有时 / 经常或总是）；保留按住说话 -->
+    <view wx:if="{{awaitingAnswer}}" class="answer-bar">
+      <view wx:if="{{inputValue}}" class="answer-recognized">
+        <text class="answer-recognized-text">{{inputValue}}</text>
+        <view class="answer-recognized-retry" bindtap="onClearRecognized">重说</view>
+        <view class="answer-recognized-send" bindtap="onSendRecognized">发送</view>
+      </view>
+      <view wx:else class="answer-bar-tip">请选择最符合您情况的一项</view>
+
+      <view class="answer-options">
+        <view
+          wx:for="{{answerOptions}}"
+          wx:key="level"
+          class="answer-option {{picked === item.level ? 'is-picked' : ''}}"
+          data-level="{{item.level}}"
+          data-label="{{item.label}}"
+          bindtap="onSelectOption"
+          hover-class="answer-option-hover"
+          hover-stay-time="80"
+        >
+          <text class="answer-option-key">{{item.key}}</text>
+          <text class="answer-option-label">{{item.label}}</text>
+        </view>
+
+        <view
+          class="answer-mic {{recording ? 'recording' : ''}}"
+          bindtouchstart="onMicTouchStart"
+          bindtouchend="onMicTouchEnd"
+          bindtouchcancel="onMicTouchCancel"
+          hover-class="answer-mic-hover"
+        >
+          <view class="answer-mic-icon"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 录音中的浮层提示 -->
+    <view wx:if="{{recording}}" class="record-toast">
+      <view class="record-wave"><view></view><view></view><view></view></view>
+      <text class="record-text">松开发送，上滑取消</text>
+    </view>
+    <view wx:if="{{transcribing}}" class="record-toast transcribing">
+      <text class="record-text">正在识别…</text>
+    </view>
+
+  </block>
+
+  <!-- ===== 提交中 ===== -->
+  <view wx:elif="{{status === 'submitting'}}" class="result-screen">
+    <view class="gen-anim-wrap">
+      <view class="gen-ring gen-ring1"></view>
+      <view class="gen-ring gen-ring2"></view>
+      <view class="gen-icon-inner"><view class="gen-icon-dot"></view></view>
+    </view>
+    <text class="gen-title">正在提交问诊结果</text>
+    <text class="gen-sub">{{waitingHint}}</text>
+  </view>
+
+  <!-- ===== 等待中 ===== -->
+  <scroll-view wx:elif="{{status === 'waiting'}}" scroll-y class="result-screen waiting-screen">
+    <view class="gen-anim-wrap">
+      <view class="gen-ring gen-ring1"></view>
+      <view class="gen-ring gen-ring2"></view>
+      <view class="gen-icon-inner"><view class="gen-icon-dot"></view></view>
+    </view>
+    <text class="gen-title">正在生成综合诊断报告{{waitingDots}}</text>
+
+    <!-- 进度条 -->
+    <view class="progress-card">
+      <view class="progress-bar-bg">
+        <view class="progress-bar-fill" style="width: {{progressPct}}%"></view>
+      </view>
+      <view class="progress-meta">
+        <text class="progress-pct">{{progressPct}}%</text>
+        <text class="progress-eta">通常需要 30 - 60 秒</text>
+      </view>
+    </view>
+
+    <view class="wait-status-list">
+      <view class="wait-status-row {{meridianReady ? 'row-ready' : 'row-pending'}}">
+        <view class="wait-status-mark">{{meridianReady ? '✓' : '…'}}</view>
+        <view class="wait-status-copy">
+          <text class="wait-status-title">经脉报告同步</text>
+          <text class="wait-status-desc">{{meridianReady ? '已成功同步远程经脉 PDF 报告' : '后台正在依据手机号持续拉取经脉检测结果'}}</text>
+        </view>
+      </view>
+
+      <view class="wait-status-row {{tongueReady ? 'row-ready' : 'row-pending'}}">
+        <view class="wait-status-mark">{{tongueReady ? '✓' : '…'}}</view>
+        <view class="wait-status-copy">
+          <text class="wait-status-title">舌诊分析</text>
+          <text class="wait-status-desc">{{tongueReady ? '舌诊图像分析结果已写入报告流程' : '正在等待舌诊分析结果'}}</text>
+        </view>
+      </view>
+
+      <view class="wait-status-row {{inquiryReady ? 'row-ready' : 'row-pending'}}">
+        <view class="wait-status-mark">{{inquiryReady ? '✓' : '…'}}</view>
+        <view class="wait-status-copy">
+          <text class="wait-status-title">问诊结论</text>
+          <text class="wait-status-desc">{{inquiryReady ? '问诊回答已提交，正在参与综合诊断' : '正在写入问诊结果'}}</text>
+        </view>
+      </view>
+
+      <view class="wait-status-row {{reportReady ? 'row-ready' : 'row-pending'}}">
+        <view class="wait-status-mark">{{reportReady ? '✓' : '…'}}</view>
+        <view class="wait-status-copy">
+          <text class="wait-status-title">综合报告</text>
+          <text class="wait-status-desc">{{reportReady ? '综合报告已生成，页面即将自动切换' : '三方数据齐全后将自动生成完整诊断报告'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="waiting-actions">
+      <button class="btn-notify" bindtap="onSubscribeNotify">
+        <text class="btn-notify-icon">🔔</text>
+        <text>完成后微信通知我</text>
+      </button>
+      <button class="btn-exit-secondary" bindtap="onExitToHome">
+        先返回首页（后台继续生成）
+      </button>
+      <text class="exit-tip">您也可以留在本页等待，生成完成后会自动跳转。\n后台会持续生成，生成完成后报告会自动出现在历史页面。</text>
+    </view>
+  </scroll-view>
+
+  <!-- ===== 生成成功 ===== -->
+  <view wx:elif="{{status === 'success'}}" class="result-screen">
+    <view class="result-icon-wrap success-wrap">
+      <text class="result-icon">✓</text>
+    </view>
+    <text class="result-title">诊断完成</text>
+    <text class="result-desc">您的诊断报告已生成完成\n已保存至诊断历史库中</text>
+    <button class="btn-go-history" bindtap="onGoHistory">查看诊断历史 →</button>
+    <text class="result-tip">可在历史页面查看并下载完整 PDF 报告</text>
+  </view>
+
+  <!-- ===== 生成失败 ===== -->
+  <view wx:elif="{{status === 'failed'}}" class="result-screen">
+    <view class="result-icon-wrap fail-wrap">
+      <text class="result-icon">✕</text>
+    </view>
+    <text class="result-title fail-title">报告生成失败</text>
+    <text class="result-desc fail-desc">{{failMsg}}</text>
+    <button class="btn-retry" bindtap="onRetry">重新生成</button>
+    <text class="result-tip">如多次失败请联系管理员</text>
+  </view>
+
+</view>

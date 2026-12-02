@@ -1,0 +1,401 @@
+/* pages/meridian/meridian.scss · 生命能量流动可视化 */
+page {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(120% 70% at 50% -6%, rgba(166, 216, 199, 0.30) 0%, rgba(166, 216, 199, 0) 50%),
+    linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 100%);
+}
+
+.container {
+  min-height: 100vh;
+  padding: 40rpx 32rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+/* 步骤指示器 */
+.step-bar {
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 12rpx;
+}
+.step-dot {
+  width: 16rpx; height: 16rpx;
+  border-radius: 50%;
+  background: var(--jade-200);
+}
+.step-dot.active {
+  width: 40rpx; border-radius: 999rpx;
+  background: var(--jade-600);
+  box-shadow: 0 0 0 6rpx rgba(166, 216, 199,0.14);
+}
+.step-line {
+  flex: 1; max-width: 90rpx; height: 3rpx;
+  background: var(--jade-200);
+}
+.step-labels {
+  display: flex; justify-content: space-around;
+  margin-bottom: 44rpx;
+}
+.step-label { font-size: 24rpx; color: var(--ink-faint); letter-spacing: 2rpx; }
+.step-label.active { color: var(--jade-700); font-weight: 600; }
+
+/* 主卡片 · 半透明磨砂 */
+.main-card {
+  position: relative;
+  background: var(--glass-strong);
+  border: 1rpx solid rgba(255,255,255,0.7);
+  border-radius: 40rpx;
+  padding: 56rpx 34rpx 44rpx;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  animation: rise-in 0.7s ease both;
+}
+/* 卡片顶部经络流光 */
+.main-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6rpx;
+  background: var(--primary);
+  background-size: 200% 100%;
+  animation: flow-light 6s linear infinite;
+  opacity: 0.7;
+}
+
+/* ===== 能量核心区 · 玉石质感 + 经络流光 ===== */
+.icon-area {
+  position: relative;
+  width: 280rpx;
+  height: 280rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 40rpx;
+}
+
+/* 流光经络环 —— 旋转的青绿能量线 */
+.icon-area::before {
+  content: '';
+  position: absolute;
+  width: 256rpx; height: 256rpx;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 0deg,
+      rgba(166, 216, 199,0) 0deg,
+      rgba(166, 216, 199,0.55) 70deg,
+      rgba(111,191,166,0) 150deg,
+      rgba(166, 216, 199,0) 200deg,
+      rgba(63, 124, 104,0.5) 290deg,
+      rgba(166, 216, 199,0) 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 108rpx, #000 110rpx, #000 122rpx, transparent 124rpx);
+          mask: radial-gradient(circle, transparent 108rpx, #000 110rpx, #000 122rpx, transparent 124rpx);
+  animation: meridian-rotate 8s linear infinite;
+}
+/* 第二条更细经络环 反向 */
+.icon-area::after {
+  content: '';
+  position: absolute;
+  width: 220rpx; height: 220rpx;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 120deg,
+      rgba(224,164,92,0) 0deg,
+      rgba(224,164,92,0.4) 60deg,
+      rgba(224,164,92,0) 130deg,
+      rgba(166, 216, 199,0) 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 90rpx, #000 92rpx, #000 99rpx, transparent 101rpx);
+          mask: radial-gradient(circle, transparent 90rpx, #000 92rpx, #000 99rpx, transparent 101rpx);
+  animation: meridian-rotate 11s linear infinite reverse;
+}
+@keyframes meridian-rotate {
+  to { transform: rotate(360deg); }
+}
+
+.outer-ring {
+  width: 168rpx;
+  height: 168rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #FFFFFF 0%, var(--jade-100) 55%, var(--jade-200) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow:
+    inset 0 6rpx 18rpx rgba(255,255,255,0.9),
+    inset 0 -8rpx 20rpx rgba(63, 124, 104,0.12);
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.inner-ring {
+  width: 124rpx;
+  height: 124rpx;
+  border-radius: 50%;
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14rpx 30rpx rgba(31, 110, 88,0.30), inset 0 4rpx 12rpx rgba(255,255,255,0.25);
+}
+
+.main-icon {
+  font-size: 58rpx;
+}
+
+/* 柔和呼吸脉冲 */
+.pulse {
+  position: absolute;
+  border-radius: 50%;
+  border: 2rpx solid rgba(166, 216, 199,0.30);
+  background: radial-gradient(circle, rgba(166, 216, 199,0.10), rgba(166, 216, 199,0) 70%);
+}
+.pulse1 {
+  width: 230rpx; height: 230rpx;
+  animation: pulse-anim 3.2s ease-out infinite;
+}
+.pulse2 {
+  width: 230rpx; height: 230rpx;
+  animation: pulse-anim 3.2s ease-out infinite 1.6s;
+}
+@keyframes pulse-anim {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+
+.card-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 600;
+  color: var(--jade-700);
+  text-align: center;
+  margin-bottom: 16rpx;
+  letter-spacing: 4rpx;
+}
+
+.card-sub {
+  display: block;
+  font-size: 26rpx;
+  color: var(--ink-2);
+  line-height: 1.75;
+  text-align: center;
+  margin-bottom: 28rpx;
+  letter-spacing: 1rpx;
+}
+
+.intro-banner {
+  background: rgba(228, 244, 238, 0.6);
+  border: 1rpx solid var(--jade-200);
+  border-radius: 28rpx;
+  padding: 24rpx 26rpx;
+  margin-bottom: 26rpx;
+}
+
+.intro-tag {
+  display: inline-block;
+  padding: 8rpx 22rpx;
+  border-radius: 999rpx;
+  background: var(--primary);
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  margin-bottom: 14rpx;
+}
+
+.intro-text {
+  display: block;
+  font-size: 24rpx;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+.guide-list {
+  margin-bottom: 26rpx;
+}
+
+.guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--hairline);
+}
+
+.guide-step:last-child {
+  border-bottom: none;
+}
+
+.guide-index {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: var(--jade-100);
+  color: var(--jade-600);
+  font-size: 24rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+  border: 1rpx solid var(--jade-200);
+}
+
+.guide-copy {
+  flex: 1;
+}
+
+.guide-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8rpx;
+  letter-spacing: 1rpx;
+}
+
+.guide-desc {
+  display: block;
+  font-size: 24rpx;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+/* 经脉名格 · 玉石小块 */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16rpx;
+  margin-bottom: 26rpx;
+}
+
+.info-item {
+  position: relative;
+  background: rgba(242, 250, 247, 0.7);
+  border: 1rpx solid var(--hairline);
+  border-radius: 26rpx;
+  padding: 26rpx 12rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  overflow: hidden;
+  box-shadow: inset 0 2rpx 8rpx rgba(255,255,255,0.7);
+}
+/* 微弱流光扫过 */
+.info-item::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -60%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  animation: info-sheen 5s ease-in-out infinite;
+}
+.info-item:nth-child(2)::after { animation-delay: 0.6s; }
+.info-item:nth-child(3)::after { animation-delay: 1.2s; }
+.info-item:nth-child(4)::after { animation-delay: 1.8s; }
+.info-item:nth-child(5)::after { animation-delay: 2.4s; }
+.info-item:nth-child(6)::after { animation-delay: 3.0s; }
+@keyframes info-sheen {
+  0%, 70%, 100% { left: -60%; }
+  85% { left: 120%; }
+}
+
+.info-icon {
+  font-size: 38rpx;
+}
+
+.info-name {
+  font-size: 23rpx;
+  color: var(--ink-2);
+  letter-spacing: 1rpx;
+}
+
+.notice-box,
+.error-box {
+  border-radius: 24rpx;
+  padding: 22rpx 24rpx;
+  margin-bottom: 26rpx;
+}
+
+.notice-box {
+  background: var(--jade-100);
+  border: 1rpx solid var(--jade-200);
+}
+
+.error-box {
+  background: rgba(246, 221, 210, 0.6);
+  border: 1rpx solid var(--cinnabar-soft);
+}
+
+.notice-text,
+.error-text {
+  display: block;
+  font-size: 25rpx;
+  line-height: 1.7;
+}
+
+.notice-text {
+  color: var(--jade-700);
+}
+
+.error-text {
+  color: var(--cinnabar);
+}
+
+.btn-primary,
+.btn-secondary {
+  width: 100%;
+  border-radius: 999rpx;
+  border: none;
+}
+
+.btn-primary {
+  height: 100rpx;
+  line-height: 100rpx;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  background: var(--primary);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  box-shadow: none;
+  margin-bottom: 14rpx;
+}
+
+.btn-primary::after,
+.btn-secondary::after {
+  border: none;
+}
+
+.btn-primary-disabled {
+  background: var(--jade-200) !important;
+  box-shadow: none !important;
+}
+
+.sub-tip {
+  display: block;
+  font-size: 22rpx;
+  color: var(--ink-3);
+  line-height: 1.6;
+  text-align: center;
+  letter-spacing: 0.5rpx;
+}
+
+.btn-secondary {
+  margin-top: 26rpx;
+  height: 88rpx;
+  background: rgba(255,255,255,0.6);
+  border: 1rpx solid var(--hairline);
+  color: var(--ink-2);
+  font-size: 28rpx;
+  letter-spacing: 2rpx;
+}
+/* 去掉 emoji 后，信息格改为纯文字 */
+.info-grid { grid-template-columns: repeat(2, 1fr); }
+.info-item { padding: 20rpx 0; }
+.info-name { font-size: 26rpx; color: var(--ink-2); }

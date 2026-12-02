@@ -1,0 +1,106 @@
+<!-- pages/meridian/meridian.wxml -->
+<view class="container">
+
+  <!-- 步骤指示器 -->
+  <view class="step-bar">
+    <view class="step-dot active"></view>
+    <view class="step-line"></view>
+    <view class="step-dot"></view>
+    <view class="step-line"></view>
+    <view class="step-dot"></view>
+  </view>
+  <view class="step-labels">
+    <text class="step-label active">经脉</text>
+    <text class="step-label">舌诊</text>
+    <text class="step-label">问诊</text>
+  </view>
+
+  <!-- 主卡片 -->
+  <view class="main-card">
+    <!-- 图标区 -->
+    <view class="icon-area">
+      <view class="outer-ring">
+        <view class="inner-ring">
+        </view>
+      </view>
+      <!-- 脉冲动画 -->
+      <view class="pulse pulse1"></view>
+      <view class="pulse pulse2"></view>
+    </view>
+
+    <text class="card-title">第一步：经脉检测</text>
+    <text class="card-sub">请先在检测仪完成操作，回到手机后点按钮，系统会自动同步经脉 PDF 报告。</text>
+
+    <view class="intro-banner">
+      <text class="intro-tag">先在检测仪操作</text>
+      <text class="intro-text">检测仪里录入的手机号和姓名，请与当前登录账号保持一致。</text>
+    </view>
+
+    <view class="guide-list">
+      <view class="guide-step">
+        <view class="guide-index">1</view>
+        <view class="guide-copy">
+          <text class="guide-title">在检测仪上开始检测</text>
+          <text class="guide-desc">按设备提示放置双手或相关采集部位，保持稳定。</text>
+        </view>
+      </view>
+      <view class="guide-step">
+        <view class="guide-index">2</view>
+        <view class="guide-copy">
+          <text class="guide-title">录入手机号和姓名</text>
+          <text class="guide-desc">请与本小程序当前登录信息保持一致，便于自动匹配报告。</text>
+        </view>
+      </view>
+      <view class="guide-step">
+        <view class="guide-index">3</view>
+        <view class="guide-copy">
+          <text class="guide-title">检测完成后回到手机</text>
+          <text class="guide-desc">不要重复启动检测，回到手机点击下方按钮即可开始同步。</text>
+        </view>
+      </view>
+      <view class="guide-step">
+        <view class="guide-index">4</view>
+        <view class="guide-copy">
+          <text class="guide-title">后台自动同步报告</text>
+          <text class="guide-desc">同步约需 1 分钟，您可直接继续完成舌诊和问诊。</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能说明 -->
+    <view class="info-grid">
+      <view class="info-item">
+        <text class="info-name">心包经</text>
+      </view>
+      <view class="info-item">
+        <text class="info-name">肺经</text>
+      </view>
+      <view class="info-item">
+        <text class="info-name">三焦经</text>
+      </view>
+      <view class="info-item">
+        <text class="info-name">肾经</text>
+      </view>
+      <view class="info-item">
+        <text class="info-name">肝经</text>
+      </view>
+      <view class="info-item">
+        <text class="info-name">脾经</text>
+      </view>
+    </view>
+
+    <view wx:if="{{statusText}}" class="notice-box">
+      <text class="notice-text">{{statusText}}</text>
+    </view>
+
+    <view wx:if="{{status === 'error' && errorMsg}}" class="error-box">
+      <text class="error-text">{{errorMsg}}</text>
+    </view>
+
+    <button class="btn-primary {{status === 'submitting' ? 'btn-primary-disabled' : ''}}" bindtap="onConfirmComplete" disabled="{{status === 'submitting'}}">{{status === 'submitting' ? '报告同步中...' : '检测完成，开始同步'}}</button>
+    <text class="sub-tip">系统会按当前登录手机号持续拉取经脉 PDF 报告，您可直接继续下一步。</text>
+
+    <button wx:if="{{status === 'error'}}" class="btn-secondary" bindtap="onRetry">重新查看步骤</button>
+  </view>
+
+</view>

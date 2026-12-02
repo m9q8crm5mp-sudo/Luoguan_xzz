@@ -1,0 +1,68 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/history/history",
+    "pages/ai/ai",
+    "pages/userInfo/userInfo",
+    "pages/login/login",
+    "pages/register/register",
+    "pages/pdf_show/pdf_show",
+    "pages/tongue/tongue",
+    "pages/meridian/meridian",
+    "pages/wait/wait",
+    "pages/inquiry/inquiry"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "中医智能健康检测",
+    "backgroundColor": "#F6F7FC",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#98A2BD",
+    "selectedColor": "#4F5FDC",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "检测",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home_active.png"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "历史",
+        "iconPath": "images/icons/history.png",
+        "selectedIconPath": "images/icons/history_active.png"
+      },
+      {
+        "pagePath": "pages/ai/ai",
+        "text": "AI助手",
+        "iconPath": "images/icons/ai.png",
+        "selectedIconPath": "images/icons/ai_active.png"
+      },
+      {
+        "pagePath": "pages/userInfo/userInfo",
+        "text": "我的",
+        "iconPath": "images/icons/profile.png",
+        "selectedIconPath": "images/icons/profile_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "networkTimeout": {
+    "request": 180000,
+    "uploadFile": 180000,
+    "downloadFile": 180000
+  },
+  "permission": {
+    "scope.record": {
+      "desc": "用于问诊页的「按住说话」语音输入"
+    }
+  }
+}

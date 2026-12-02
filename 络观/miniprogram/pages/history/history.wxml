@@ -1,0 +1,82 @@
+<!-- pages/history/history.wxml · LUOGUAN -->
+<view class="page has-tabbar {{pageIn ? 'page-enter' : ''}}">
+
+  <view class="head">
+    <view class="head-left">
+      <text class="head-title">报告</text>
+      <text class="head-sub">{{maskedPhone || '当前账号'}}</text>
+    </view>
+    <view wx:if="{{list.length > 0}}" class="head-chip">{{list.length}} 份</view>
+  </view>
+
+  <view wx:if="{{pendingCount > 0}}" class="pending">
+    <view class="pending-dot"></view>
+    <view class="pending-copy">
+      <text class="pending-title">报告生成中</text>
+      <text class="pending-desc">{{pendingHint}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">
+    <view class="spinner"></view>
+    <text class="state-text">正在加载报告…</text>
+  </view>
+
+  <view wx:elif="{{!loading && list.length === 0}}" class="empty">
+    <view class="empty-art">
+      <view class="empty-ring"></view>
+      <view class="empty-ring empty-ring--inner"></view>
+      <view class="empty-dot"></view>
+      <image class="empty-mark" src="/images/brand/logo.png" mode="heightFix" />
+    </view>
+    <text class="empty-title">还没有检测报告</text>
+    <text class="empty-desc">完成经脉、舌诊、问诊三项检测后，
+这里会生成一份完整的体质报告。</text>
+    <button class="empty-cta" hover-class="btn-press" bindtap="goDetect">开始第一次检测</button>
+  </view>
+
+  <view wx:else class="list">
+    <view wx:for="{{list}}" wx:key="reportId" class="card">
+      <view class="card-top">
+        <view class="card-date-wrap">
+          <text class="card-date">{{item.createTimeStr}}</text>
+          <view class="card-state">已完成</view>
+        </view>
+        <text class="card-id">编号 {{item.reportId}}</text>
+      </view>
+
+      <view class="card-meta">
+        <view class="meta-item"><text class="meta-k">经脉</text><text class="meta-v">已同步</text></view>
+        <view class="meta-item"><text class="meta-k">舌诊</text><text class="meta-v">已分析</text></view>
+        <view class="meta-item"><text class="meta-k">问诊</text><text class="meta-v">已提交</text></view>
+      </view>
+
+      <view class="card-actions">
+        <button
+          class="btn-ghost"
+          hover-class="btn-press"
+          bindtap="onViewReport"
+          data-report-id="{{item.reportId}}"
+          data-pdf-url="{{item.pdfUrl}}"
+          data-local-pdf-url="{{item.localPdfUrl}}"
+          data-index="{{index}}"
+        >查看报告</button>
+        <button
+          class="btn-solid {{item.downloading ? 'loading' : ''}}"
+          hover-class="btn-press"
+          bindtap="onDownload"
+          data-report-id="{{item.reportId}}"
+          data-download-url="{{item.downloadUrl}}"
+          data-pdf-url="{{item.localPdfUrl || item.pdfUrl}}"
+          data-index="{{index}}"
+          disabled="{{item.downloading}}"
+        >
+          <text wx:if="{{!item.downloading}}">下载 PDF</text>
+          <view wx:else class="mini-spinner"></view>
+        </button>
+      </view>
+    </view>
+    <view style="height: 40rpx;"></view>
+  </view>
+
+</view>

@@ -1,0 +1,134 @@
+/* pages/login/login.scss · v6 · M3 Expressive */
+page { background: var(--paper); }
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+
+/* ===== 顶部英雄区 ===== */
+.hero {
+  position: relative;
+  padding: 72rpx 40rpx 40rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--surface-container-lowest);
+}
+.hero-deco1 { display: none; }
+
+.hero-deco2 { display: none; }
+
+
+.logo-wrap {
+  width: 112rpx; height: 112rpx;
+  border-radius: 32rpx;
+  background: var(--primary-container);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24rpx;
+}
+.logo-char { font-size: 52rpx; color: var(--on-primary-container); font-weight: 700; line-height: 1; }
+.app-name {
+  font-size: 40rpx; font-weight: 600;
+  color: var(--ink); margin-bottom: 8rpx; text-align: center;
+  letter-spacing: 0;
+}
+.app-slogan {
+  font-size: 26rpx; color: var(--ink-3); letter-spacing: 0;
+}
+
+/* ===== 表单卡片 ===== */
+.auth-card {
+  background: var(--surface-container-lowest);
+  border-top: 1rpx solid var(--hairline);
+  margin: 0;
+  padding: 44rpx 40rpx 40rpx;
+  flex: 1;
+}
+.card-title {
+  display: block;
+  font-size: 42rpx; font-weight: 700;
+  color: var(--primary-deep);
+  margin-bottom: 12rpx;
+}
+.card-desc {
+  display: block;
+  font-size: var(--fs-body-sm); color: var(--ink-3);
+  margin-bottom: 44rpx; line-height: 1.6;
+}
+
+/* ===== 错误提示 ===== */
+.error-bar {
+  background: var(--error-container);
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 20rpx 24rpx;
+  margin-bottom: 24rpx;
+}
+.error-bar text { font-size: var(--fs-body-sm); color: var(--error); }
+
+/* ===== 输入框 · M3 filled text field ===== */
+.input-wrap {
+  padding-left: 28rpx;
+  display: flex; align-items: center;
+  background: var(--surface-container);
+  border: 2rpx solid transparent;
+  border-radius: var(--r-md);
+  padding: 0 28rpx;
+  height: 104rpx;
+  margin-bottom: 24rpx;
+  transition: border-color var(--dur-med) var(--ease-standard),
+              box-shadow var(--dur-med) var(--ease-standard),
+              background var(--dur-med) var(--ease-standard);
+}
+.input-wrap.focus {
+  background: var(--surface-container-lowest);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 6rpx rgba(63, 124, 104, 0.12);
+}
+.input-icon { font-size: 36rpx; margin-right: 20rpx; line-height: 1; }
+.input-field { flex: 1; font-size: var(--fs-subtitle); color: var(--ink); height: 100%; }
+.ph { color: var(--ink-faint); font-size: var(--fs-body-sm); }
+
+/* ===== 提交按钮 ===== */
+.btn-submit {
+  width: 100%; height: 104rpx;
+  background: var(--primary);
+  color: #FFFFFF;
+  border-radius: var(--r-full);
+  font-size: 34rpx; font-weight: 700; letter-spacing: 4rpx;
+  border: none;
+  box-shadow: var(--elev-2);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform var(--dur-short) var(--ease-expressive);
+}
+.btn-submit::after { border: none; }
+.btn-submit.btn-loading-state { opacity: 0.7; }
+
+.loading-dots { display: flex; align-items: center; gap: 14rpx; }
+.dot {
+  width: 16rpx; height: 16rpx;
+  background: #fff; border-radius: 50%;
+  animation: dot-bounce 1.2s infinite ease-in-out;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+.privacy-tip {
+  display: block; text-align: center;
+  font-size: var(--fs-caption); color: var(--ink-faint);
+  margin-top: 32rpx;
+}
+
+/* ===== 底部 ===== */
+.auth-footer {
+  padding: 32rpx 0 calc(env(safe-area-inset-bottom) + 40rpx);
+  text-align: center;
+  display: flex; align-items: center; justify-content: center;
+  gap: 8rpx;
+}
+.footer-tip { font-size: var(--fs-body-sm); color: var(--ink-3); }
+.footer-link { font-size: var(--fs-body-sm); color: var(--primary); font-weight: 600; }

@@ -1,0 +1,89 @@
+<!-- pages/userInfo/userInfo.wxml · LUOGUAN -->
+<scroll-view class="page {{pageIn ? 'page-enter' : ''}}" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="inner">
+
+    <!-- 个人信息 -->
+    <view class="profile">
+      <view class="profile-arc"></view>
+      <view class="profile-arc profile-arc--2"></view>
+
+      <view class="profile-row">
+      <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+        <view class="avatar">
+          <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
+          <text wx:else class="avatar-char">{{name ? name.charAt(0) : '我'}}</text>
+        </view>
+        <view class="avatar-badge"><text>换</text></view>
+      </button>
+
+      <view class="profile-meta">
+        <text class="profile-name">{{name || '未设置姓名'}}</text>
+        <text class="profile-phone">{{maskedPhone || '手机号未填写'}}</text>
+      </view>
+      </view>
+
+      <view class="edit-chip" hover-class="btn-press" bindtap="onEditProfile">编辑资料</view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="panel">
+      <text class="panel-title">基本信息</text>
+      <view class="row">
+        <text class="row-k">性别</text>
+        <text class="row-v">{{genderLabel || '未填写'}}</text>
+      </view>
+      <view class="row">
+        <text class="row-k">出生年月</text>
+        <text class="row-v">{{birthMonth || '未填写'}}</text>
+      </view>
+      <view class="row row--last">
+        <text class="row-k">年龄</text>
+        <text class="row-v">{{age ? age + ' 岁' : '未知'}}</text>
+      </view>
+    </view>
+
+    <!-- 体征数据 -->
+    <view class="panel">
+      <text class="panel-title">体征数据</text>
+
+      <view class="field">
+        <text class="row-k">身高</text>
+        <view class="field-input {{heightFocus ? 'is-focus' : ''}}">
+          <input class="input" type="digit" value="{{height}}" placeholder="请输入"
+                 placeholder-class="ph" bindinput="onHeightInput"
+                 bindfocus="onHeightFocus" bindblur="onHeightBlur" />
+          <text class="unit">cm</text>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="row-k">体重</text>
+        <view class="field-input {{weightFocus ? 'is-focus' : ''}}">
+          <input class="input" type="digit" value="{{weight}}" placeholder="请输入"
+                 placeholder-class="ph" bindinput="onWeightInput"
+                 bindfocus="onWeightFocus" bindblur="onWeightBlur" />
+          <text class="unit">kg</text>
+        </view>
+      </view>
+
+      <button class="btn-save" hover-class="btn-press" bindtap="onSave">保存体征</button>
+    </view>
+
+    <!-- BMI -->
+    <view wx:if="{{bmi}}" class="bmi">
+      <view class="bmi-left">
+        <text class="bmi-label">BMI 指数</text>
+        <text class="bmi-value">{{bmi}}</text>
+      </view>
+      <view class="bmi-right">
+        <view class="bmi-badge {{bmiStatus === '正常' ? 'good' : 'warn'}}">{{bmiStatus}}</view>
+        <text class="bmi-hint">正常范围 18.5 ~ 23.9</text>
+      </view>
+    </view>
+
+    <!-- 退出 -->
+    <button class="btn-logout" hover-class="btn-press" bindtap="onLogout">退出登录</button>
+    <view class="tail"></view>
+
+  </view>
+</scroll-view>

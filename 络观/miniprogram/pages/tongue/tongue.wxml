@@ -1,0 +1,140 @@
+<!-- pages/tongue/tongue.wxml -->
+<view class="container">
+
+  <!-- 步骤指示器 -->
+  <view class="step-bar">
+    <view class="step-dot done"></view>
+    <view class="step-line done"></view>
+    <view class="step-dot active"></view>
+    <view class="step-line"></view>
+    <view class="step-dot"></view>
+  </view>
+  <view class="step-labels">
+    <text class="step-label done">经脉 ✓</text>
+    <text class="step-label active">舌诊</text>
+    <text class="step-label">问诊</text>
+  </view>
+
+  <!-- ===== 引导状态 ===== -->
+  <view wx:if="{{status === 'guide'}}" class="guide-card">
+    <view class="guide-icon-wrap">
+    </view>
+    <text class="guide-title">第二步：舌诊检测</text>
+    <text class="guide-desc">请将舌头自然伸出，确保光线充足\n建议使用后置摄像头拍摄</text>
+
+    <view class="tips-box">
+      <view class="tip-row">
+        <text class="tip-check">✓</text>
+        <text class="tip-text">拍摄前清水漱口，去除食物残留</text>
+      </view>
+      <view class="tip-row">
+        <text class="tip-check">✓</text>
+        <text class="tip-text">光线要充足，避免强烈背光</text>
+      </view>
+      <view class="tip-row">
+        <text class="tip-check">✓</text>
+        <text class="tip-text">舌头自然平伸，不要过度用力</text>
+      </view>
+    </view>
+
+    <button class="btn-camera" bindtap="onTakePhoto">拍摄舌诊图片</button>
+  </view>
+
+  <!-- ===== 上传中 ===== -->
+  <view wx:if="{{status === 'uploading'}}" class="uploading-card">
+    <view wx:if="{{tongueImage}}" class="preview-wrap">
+      <image class="tongue-img" src="{{tongueImage}}" mode="aspectFit"></image>
+    </view>
+    <view class="loading-row">
+      <view class="spinner"></view>
+      <text class="loading-text">AI 正在分析您的舌诊图片…</text>
+    </view>
+    <text class="loading-sub">通常需要 5-15 秒，请稍候</text>
+  </view>
+
+  <!-- ===== 后台预处理缓冲 ===== -->
+  <view wx:if="{{status === 'buffering'}}" class="uploading-card">
+    <view wx:if="{{tongueImage}}" class="preview-wrap">
+      <image class="tongue-img" src="{{tongueImage}}" mode="aspectFit"></image>
+    </view>
+    <view class="loading-row">
+      <view class="spinner"></view>
+      <text class="loading-text">舌诊已完成，正在读取经脉报告…</text>
+    </view>
+    <text class="loading-sub">预计还需 25-30 秒，请稍候</text>
+  </view>
+
+  <!-- ===== 错误状态 ===== -->
+  <view wx:if="{{status === 'error'}}" class="error-card">
+    <text class="error-icon">⚠️</text>
+    <text class="error-msg">{{errorMsg}}</text>
+    <button class="btn-retry" bindtap="onRetake">重新拍摄</button>
+  </view>
+
+  <!-- ===== 分析结果 ===== -->
+  <scroll-view wx:if="{{status === 'done'}}" scroll-y class="result-scroll">
+
+    <!-- 图片预览 -->
+    <view wx:if="{{tongueImage}}" class="preview-wrap">
+      <image class="tongue-img" src="{{tongueImage}}" mode="aspectFit"></image>
+      <view class="img-badge">舌诊图片</view>
+    </view>
+
+    <!-- 模型状态 -->
+    <view class="result-header">
+      <text class="result-title">分析结果</text>
+      <view class="tag {{modelReady ? 'tag-ready' : 'tag-demo'}}">
+        {{modelReady ? '模型就绪' : '演示模式'}}
+      </view>
+    </view>
+
+    <!-- 警告 -->
+    <view wx:if="{{warning}}" class="warning-box">
+      <text class="warning-text">{{warning}}</text>
+    </view>
+
+    <!-- 阳性标签 -->
+    <view wx:if="{{positiveLabels.length > 0}}" class="section-card">
+      <text class="section-title">检测到的舌象特征</text>
+      <view class="labels-wrap">
+        <view wx:for="{{positiveLabels}}" wx:key="*this" class="label-tag">
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 舌色 -->
+    <view wx:if="{{dominantColor}}" class="section-card">
+      <text class="section-title">舌色分析</text>
+      <text class="color-val">{{dominantColor}}</text>
+    </view>
+
+    <!-- 苔厚度 -->
+    <view class="section-card">
+      <text class="section-title">苔厚度</text>
+      <view class="bar-row">
+        <view class="bar-bg">
+          <view class="bar-fill" style="width: {{furPct}}%"></view>
+        </view>
+        <text class="bar-pct">{{furPct}}%</text>
+      </view>
+    </view>
+
+    <!-- 建议 -->
+    <view wx:if="{{suggestions.length > 0}}" class="section-card">
+      <text class="section-title">健康建议</text>
+      <view wx:for="{{suggestions}}" wx:key="*this" class="suggest-row">
+        <text class="suggest-dot">·</text>
+        <text class="suggest-text">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-row">
+      <button class="btn-retake" bindtap="onRetake">重新拍摄</button>
+      <button class="btn-next" bindtap="onNext">下一步：智能问诊 →</button>
+    </view>
+
+  </scroll-view>
+
+</view>

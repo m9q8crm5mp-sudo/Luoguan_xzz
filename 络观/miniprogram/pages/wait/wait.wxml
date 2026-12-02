@@ -1,0 +1,20 @@
+<view class="wait-page">
+  <view class="card">
+    <view class="icon-wrap">
+      <view class="ring outer"></view>
+      <view class="ring inner"></view>
+      <text class="icon">⏳</text>
+    </view>
+
+    <text class="title">{{title}}</text>
+    <text class="subtitle">{{subTitle}}</text>
+
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progress}}%;"></view>
+    </view>
+
+    <view class="tip-box">
+      <text class="tip-text">{{currentTip}}</text>
+    </view>
+  </view>
+</view>

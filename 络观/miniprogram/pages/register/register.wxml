@@ -1,0 +1,150 @@
+<!-- pages/register/register.wxml -->
+<view class="register-page">
+
+  <!-- 顶部渐变背景区 -->
+  <view class="hero">
+    <view class="hero-deco1"></view>
+    <view class="hero-deco2"></view>
+    <view class="back-btn" bindtap="goLogin">
+      <text class="back-icon">‹</text>
+    </view>
+    <text class="hero-title">完善个人信息</text>
+    <text class="hero-sub">填写信息有助于获得更精准的健康建议</text>
+  </view>
+
+  <!-- 表单卡片 -->
+  <view class="form-card">
+
+    <!-- 错误提示 -->
+    <view wx:if="{{errorMsg}}" class="error-bar">
+      <text>{{errorMsg}}</text>
+    </view>
+
+    <!-- 姓名 -->
+    <view class="field-group">
+      <text class="field-label">姓名 *</text>
+      <view class="input-wrap {{nameFocus ? 'focus' : ''}}">
+        <input
+          class="input-field"
+          placeholder="请输入真实姓名"
+          placeholder-class="ph"
+          value="{{name}}"
+          bindinput="onNameInput"
+          bindfocus="onNameFocus"
+          bindblur="onNameBlur"
+          maxlength="20"
+          type="text"
+        />
+      </view>
+    </view>
+
+    <!-- 手机号 -->
+    <view class="field-group">
+      <text class="field-label">手机号 *</text>
+      <view class="input-wrap {{phoneFocus ? 'focus' : ''}}">
+        <input
+          class="input-field"
+          placeholder="请输入手机号"
+          placeholder-class="ph"
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+          bindfocus="onPhoneFocus"
+          bindblur="onPhoneBlur"
+          maxlength="11"
+          type="number"
+        />
+      </view>
+    </view>
+
+    <!-- 性别 -->
+    <view class="field-group">
+      <text class="field-label">性别 *</text>
+      <view class="gender-box">
+        <view
+          class="gender-item {{gender === 1 ? 'active' : ''}}"
+          bindtap="selectGender"
+          data-gender="1"
+        >男</view>
+        <view
+          class="gender-item {{gender === 2 ? 'active' : ''}}"
+          bindtap="selectGender"
+          data-gender="2"
+        >女</view>
+      </view>
+    </view>
+
+    <!-- 出生年月 -->
+    <view class="field-group">
+      <text class="field-label">出生年月（选填）</text>
+      <picker
+        mode="date"
+        fields="month"
+        value="{{birthMonth}}"
+        end="{{maxDate}}"
+        bindchange="onBirthChange"
+      >
+        <view class="picker-view">
+          <text class="{{birthMonth ? 'picker-val' : 'ph'}}">
+            {{birthMonth || '请选择出生年月'}}
+          </text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 身高 -->
+    <view class="field-group">
+      <text class="field-label">身高（选填，cm）</text>
+      <view class="input-wrap {{heightFocus ? 'focus' : ''}}">
+        <input
+          class="input-field"
+          placeholder="如 170"
+          placeholder-class="ph"
+          value="{{height}}"
+          bindinput="onHeightInput"
+          bindfocus="onHeightFocus"
+          bindblur="onHeightBlur"
+          type="digit"
+        />
+        <text class="input-unit">cm</text>
+      </view>
+    </view>
+
+    <!-- 体重 -->
+    <view class="field-group">
+      <text class="field-label">体重（选填，kg）</text>
+      <view class="input-wrap {{weightFocus ? 'focus' : ''}}">
+        <input
+          class="input-field"
+          placeholder="如 65"
+          placeholder-class="ph"
+          value="{{weight}}"
+          bindinput="onWeightInput"
+          bindfocus="onWeightFocus"
+          bindblur="onWeightBlur"
+          type="digit"
+        />
+        <text class="input-unit">kg</text>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button
+      class="btn-submit {{loading ? 'btn-loading-state' : ''}}"
+      hover-class="btn-press"
+      bindtap="onSubmit"
+      disabled="{{loading}}"
+    >
+      <view wx:if="{{loading}}" class="loading-dots">
+        <view class="dot"></view>
+        <view class="dot"></view>
+        <view class="dot"></view>
+      </view>
+      <text wx:else>完成注册</text>
+    </button>
+
+    <text class="already-tip" bindtap="goLogin">已有账号？返回登录</text>
+
+  </view>
+
+</view>
